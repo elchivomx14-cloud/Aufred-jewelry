@@ -121,8 +121,9 @@ header ul a:hover{color:var(--gold)}
 .hero-aufred{overflow:hidden}
 .hero-aufred video{width:100%;height:auto;display:block;aspect-ratio:12/5;max-height:82vh;object-fit:cover}
 @media(max-width:700px){
-.hero-aufred{padding-bottom:230px;overflow-x:clip;overflow-y:visible;z-index:3}
-.hero-aufred::before{bottom:230px;height:90px}
+.hero-aufred{padding-top:28px;padding-bottom:200px;overflow-x:clip;overflow-y:visible;z-index:3}
+.hero-aufred video{aspect-ratio:1/1;max-height:none;object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60px);mask-image:linear-gradient(180deg,transparent 0,#000 60px)}
+.hero-aufred::before{bottom:200px;height:110px}
 .hero-aufred::after{left:-10%;right:-10%;bottom:-36px;height:250px;filter:blur(16px);background:radial-gradient(30% 45% at 6% 100%,#f3f2ea 0 40%,transparent 75%),radial-gradient(28% 55% at 28% 100%,#f3f2ea 0 38%,transparent 74%),radial-gradient(30% 48% at 52% 100%,#f3f2ea 0 40%,transparent 75%),radial-gradient(28% 55% at 76% 100%,#f3f2ea 0 38%,transparent 74%),radial-gradient(30% 45% at 96% 100%,#f3f2ea 0 40%,transparent 75%),linear-gradient(180deg,rgba(243,242,234,0) 0%,rgba(243,242,234,.15) 30%,rgba(243,242,234,.55) 55%,#f3f2ea 78%)}
 }
 
