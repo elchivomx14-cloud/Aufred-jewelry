@@ -120,6 +120,12 @@ header ul a:hover{color:var(--gold)}
 .hero-aufred::after{content:"";position:absolute;z-index:2;left:-6%;right:-6%;bottom:-40px;height:calc(clamp(110px,12vw,170px) + 40px);pointer-events:none;filter:blur(14px);background:radial-gradient(22% 60% at 4% 100%,#f3f2ea 0 45%,transparent 72%),radial-gradient(20% 70% at 20% 100%,#f3f2ea 0 40%,transparent 70%),radial-gradient(24% 55% at 37% 100%,#f3f2ea 0 42%,transparent 72%),radial-gradient(22% 65% at 55% 100%,#f3f2ea 0 40%,transparent 70%),radial-gradient(24% 58% at 72% 100%,#f3f2ea 0 42%,transparent 72%),radial-gradient(20% 70% at 88% 100%,#f3f2ea 0 40%,transparent 70%),radial-gradient(22% 60% at 100% 100%,#f3f2ea 0 45%,transparent 72%),linear-gradient(180deg,rgba(243,242,234,0) 0%,rgba(243,242,234,.35) 55%,#f3f2ea 85%)}
 .hero-aufred{overflow:hidden}
 .hero-aufred video{width:100%;height:auto;display:block;aspect-ratio:12/5;max-height:82vh;object-fit:cover}
+@media(max-width:700px){
+.hero-aufred{padding-bottom:230px;overflow-x:clip;overflow-y:visible;z-index:3}
+.hero-aufred::before{bottom:230px;height:90px}
+.hero-aufred::after{left:-10%;right:-10%;bottom:-36px;height:250px;filter:blur(16px);background:radial-gradient(30% 45% at 6% 100%,#f3f2ea 0 40%,transparent 75%),radial-gradient(28% 55% at 28% 100%,#f3f2ea 0 38%,transparent 74%),radial-gradient(30% 48% at 52% 100%,#f3f2ea 0 40%,transparent 75%),radial-gradient(28% 55% at 76% 100%,#f3f2ea 0 38%,transparent 74%),radial-gradient(30% 45% at 96% 100%,#f3f2ea 0 40%,transparent 75%),linear-gradient(180deg,rgba(243,242,234,0) 0%,rgba(243,242,234,.15) 30%,rgba(243,242,234,.55) 55%,#f3f2ea 78%)}
+}
+
 </style>
 <section class="hero-aufred">
   <video id="banner" autoplay muted loop playsinline preload="auto" poster="aufred-banner.jpg">
