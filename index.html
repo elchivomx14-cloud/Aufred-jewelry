@@ -54,6 +54,12 @@ button,input,select,textarea{font-family:var(--sans)}
 .rbar span{position:absolute;top:0;left:0;height:100%;border-radius:4px;background:linear-gradient(90deg,#a88449,#C5A46D,#e0c48f);box-shadow:0 0 8px #C5A46D66}
 @media(max-width:700px){.rbar{max-width:none;margin:12px 6px 0}}
 header .ic .hico{width:28px!important;height:28px!important;color:#D9BD86}header .ic:hover .hico{color:#ecd3a3}header .ic{width:50px;height:50px}@media(max-width:700px){header .ic .hico{width:26px!important;height:26px!important}}
+
+.vwrap{position:relative;overflow:hidden;line-height:0;background:#0d2c24}
+.hero-aufred .vwrap video{transform:scale(.78);transform-origin:50% 15%;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 42%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 62% at 50% 42%,#000 62%,transparent 100%)}
+.vtag{position:absolute;left:0;right:0;top:76%;margin:0;text-align:center;line-height:1.1;font:400 clamp(28px,3.4vw,60px) var(--disp);letter-spacing:.01em;color:#fff;text-shadow:0 2px 18px #000a;z-index:2;pointer-events:none}
+.vtag .itf{display:inline-block;width:1.05em;height:.7em;vertical-align:.02em;margin-left:.25em;border-radius:3px;box-shadow:0 2px 8px #0006}
+@media(max-width:700px){.hero-aufred .vwrap video{transform:scale(.8);transform-origin:50% 10%;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 40%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 40%,#000 60%,transparent 100%)}.vtag{top:79%;font-size:27px}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -158,9 +164,9 @@ header ul a:hover{color:var(--gold)}
 
 </style>
 <section class="hero-aufred">
-  <video id="banner" autoplay muted loop playsinline preload="auto" poster="aufred-banner.jpg">
+  <div class="vwrap"><video id="banner" autoplay muted loop playsinline preload="auto" poster="aufred-banner.jpg">
     <source src="AUFRED_banner_loop.mp4" type="video/mp4">
-  </video>
+  </video><p class="vtag">Especialista en oro 18k <svg class="itf" viewBox="0 0 3 2" aria-label="Italia"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></p></div>
 </section>
 
 <style>
