@@ -150,7 +150,6 @@ header ul a:hover{color:var(--gold)}
 .vbtn{min-height:40px;padding:0 4px;border:0;border-bottom:1px solid var(--lgray);background:none;font:400 14px var(--sans);cursor:pointer;color:var(--ink)}
 .vsub{color:var(--ink2);margin:10px 0 0;font-size:15px}
 .ctiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:30px calc(-1 * min(80px,max(0px,(100vw - 1180px)/2))) 0;position:relative}
-@media(min-width:701px){.ctile i{display:none!important}.ctile small{font-size:10.5px!important;letter-spacing:.1em!important}}
 .ctile{grid-column:span 1;position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;text-decoration:none;color:#fff;background:#eef0ec;cursor:pointer;border:0;padding:0;font:inherit;text-align:left;box-shadow:0 24px 40px -30px #10382D99}
 
 .ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -167,6 +166,19 @@ header ul a:hover{color:var(--gold)}
 .back{background:none;border:0;border-bottom:1px solid var(--gold);color:#8c6c32;font:600 14px var(--sans);letter-spacing:.06em;min-height:44px;cursor:pointer;padding:0}
 .back:hover{color:var(--green)}
 @media(max-width:760px){.ctiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.ctiles::-webkit-scrollbar{display:none}.ctile{flex:0 0 40%;scroll-snap-align:start;aspect-ratio:4/5}.ctile .ct{left:14px;right:14px;bottom:14px}.ctile i{display:none}.ctile small{letter-spacing:.08em;font-size:11px}}
+/* colecciones: carrusel arrastrable */
+.ctiles{display:flex!important;gap:16px!important;overflow-x:auto!important;scroll-snap-type:x proximity;scroll-behavior:smooth;margin:30px 0 0!important;padding:4px 2px 22px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.ctiles::-webkit-scrollbar{display:none}
+.ctiles.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.ctiles.drag .ctile{pointer-events:none}
+.ctile{flex:0 0 clamp(230px,20vw,290px)!important;aspect-ratio:4/5!important;scroll-snap-align:start}
+.ctile img{-webkit-user-drag:none;user-select:none}
+.cbar{position:relative;height:6px;margin:6px auto 0;max-width:520px;border-radius:6px;background:#d8d9d1;cursor:pointer;touch-action:none}
+.cbar span{position:absolute;top:0;left:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#b8935a,#C5A46D,#d9bd8a);cursor:grab;transition:background .2s}
+.cbar span:active{cursor:grabbing}
+.cbar::before{content:"";position:absolute;inset:-12px 0}
+@media(max-width:760px){.ctile{flex:0 0 72%!important}.cbar{max-width:none;margin:6px 4px 0}}
+
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;position:relative}
 .card{background:var(--white);border:1px solid #2428241a;display:flex;flex-direction:column;transition:box-shadow .3s}
 .card:hover{box-shadow:0 18px 40px -24px #10382D55}
@@ -189,7 +201,7 @@ header ul a:hover{color:var(--gold)}
   <h2>Encuentra tu pieza perfecta</h2>
   <p class="vsub" id="vsub">Elige una colección</p>
  </div>
- <div class="wrap" id="catView"><div class="ctiles" id="ctiles"></div></div>
+ <div class="wrap" id="catView"><div class="ctiles" id="ctiles"></div><div class="cbar" id="cbar" aria-hidden="true"><span id="cthumb"></span></div></div>
  <div class="wrap" id="listView" hidden>
   <div class="lvbar"><button class="back" id="backBtn">← Todas las colecciones</button><div class="opts"><select id="sort" aria-label="Ordenar"><option value="dest">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select><span id="nItems"></span></div></div>
   <div class="tabs" id="tabs"></div>
@@ -414,6 +426,18 @@ const icons={
  Sets:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M18 12 Q42 56 66 12"/><circle cx="42" cy="38" r="4" fill="${G}"/><ellipse cx="66" cy="76" rx="20" ry="11"/><circle cx="66" cy="87" r="3" fill="${G}"/></svg>`};
 const covers={Cadenas:'portada-cadenas.jpg',Dijes:'portada-dijes.jpg',Aretes:'portada-aretes.jpg',Pulseras:'portada-pulseras.jpg',Anillos:'portada-anillos.jpg',Sets:'portada-sets.jpg',Relojes:'portada-relojes.jpg'},coverPos={Cadenas:'50% 20%',Dijes:'40% 50%',Aretes:'35% 50%',Pulseras:'50% 50%',Anillos:'45% 50%',Sets:'45% 50%',Relojes:'38% 50%'};
 function drawTiles(){$('ctiles').innerHTML=cats.slice(1).map(c=>{const live=c==='Cadenas',n=items.filter(i=>i.c===c).length;return `<button class="ctile" data-cat="${c}" aria-label="Ver ${c}">${covers[c]?`<img src="${covers[c]}" alt="${c} AUFRED Jewelry" loading="lazy" style="object-fit:cover;object-position:${coverPos[c]}">`:`<span class="ph">${icons[c]}</span>`}<span class="ct"><span><b>${c}</b><small>${live?n+' piezas':'Próximamente'}</small></span><i>→</i></span></button>`}).join('')}
+
+{const sc=$('ctiles'),bar=$('cbar'),th=$('cthumb');
+ const upd=()=>{const w=bar.clientWidth,r=sc.clientWidth/sc.scrollWidth,tw=Math.max(40,w*r),max=sc.scrollWidth-sc.clientWidth;th.style.width=tw+'px';th.style.transform=`translateX(${max>0?(sc.scrollLeft/max)*(w-tw):0}px)`;bar.style.display=max>2?'':'none'};
+ sc.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new ResizeObserver(upd).observe(sc);setTimeout(upd,300);
+ const toScroll=x=>{const r=bar.getBoundingClientRect(),tw=th.offsetWidth,max=sc.scrollWidth-sc.clientWidth;sc.style.scrollBehavior='auto';sc.scrollLeft=Math.min(1,Math.max(0,(x-r.left-tw/2)/(r.width-tw)))*max};
+ bar.addEventListener('pointerdown',e=>{bar.setPointerCapture(e.pointerId);toScroll(e.clientX);const mv=ev=>toScroll(ev.clientX),up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);sc.style.scrollBehavior=''};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
+ let sx=0,sl=0,down=false,moved=false;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;sc.classList.add('drag')}if(moved)sc.scrollLeft=sl-dx});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>sc.classList.remove('drag'),0)});
+ sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ sc.addEventListener('dragstart',e=>e.preventDefault());}
 function showList(on){$('listView').hidden=!on;$('catView').hidden=on;$('vsub').textContent=on?cur:'Elige una colección'}
 function setCat(c){cur=c;drawTabs();drawGrid();showList(true);requestAnimationFrame(()=>document.getElementById('tienda').scrollIntoView({behavior:'smooth'}))}
 $('backBtn').onclick=()=>{showList(false);document.getElementById('tienda').scrollIntoView({behavior:'smooth'})};
