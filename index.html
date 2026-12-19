@@ -243,6 +243,7 @@ header ul a:hover{color:var(--gold)}
 .orl h2{font:400 clamp(36px,4.4vw,72px)/1.05 var(--disp);margin:8px 0 18px;color:var(--white)}
 .orl p{color:#e3e8e1;font-size:clamp(16px,1.4vw,22px);line-height:1.6;max-width:28em;margin:0 0 28px}
 .orl .row{display:flex;flex-wrap:wrap;gap:12px}
+.orl .osub{font:italic 400 clamp(22px,2vw,32px)/1.2 var(--disp);color:#D9BD86;margin:0 0 18px}
 .orl .btn{background:var(--gold);color:var(--dgreen);font-size:clamp(14px,1.05vw,17px);padding:16px 30px}.orl .btn:hover{background:#d6b985}
 #contacto{margin-top:clamp(56px,7vw,110px)}
 @media(max-width:820px){.orl{grid-template-columns:1fr}.orl figure{min-height:0}.orl figure img{height:auto}}
@@ -250,10 +251,10 @@ header ul a:hover{color:var(--gold)}
 <section class="orl" id="orlando">
   <figure><img src="orlando.jpg" alt="Oficina de AUFRED Jewelry en Orlando, Florida" loading="lazy"></figure>
   <div class="txt">
-   <span class="kick">ORLANDO, FLORIDA</span>
-   <h2>Atención al cliente en Orlando</h2>
-   <p>AUFRED Jewelry está ubicado en Orlando, Florida. Tenemos atención al cliente personalizada y entrega personal de tu prenda en Orlando.</p>
-   <div class="row"><a class="btn" id="waOrl" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
+   <h2>Atención al cliente en Orlando, Florida</h2>
+   <h3 class="osub">Una experiencia privada y exclusiva</h3>
+   <p>Disfrute de una atención personalizada en nuestra oficina privada, donde podrá conocer nuestras joyas y recibir su compra personalmente en un ambiente discreto, elegante y seguro. Atención bajo cita previa.</p>
+   <div class="row"><a class="btn" id="waOrl" href="#" target="_blank" rel="noopener">Agenda tu cita por WhatsApp</a></div>
   </div>
 </section>
 
@@ -501,7 +502,7 @@ $('step2').addEventListener('submit',e=>{e.preventDefault();
  else if(isCard){$('okMsg').textContent='Envíanos tu pedido y te mandamos al momento el enlace de pago seguro con tarjeta.';$('okLink').textContent='Enviar pedido por WhatsApp';$('okLink').href=wa(order+'\nPago: '+plan);$('okNote').textContent=''}
  else{$('okMsg').textContent='Envíanos tu pedido y te respondemos con los datos para pagar.';$('okLink').textContent='Enviar pedido por WhatsApp';$('okLink').href=wa(order+'\nPago: Zelle o transferencia');$('okNote').textContent=''}
  step(3)});
-$('waMain').href=wa('Hola AUFRED, quisiera información.');$('waOrl').href=wa('Hola AUFRED, quisiera atención en Orlando.');
+$('waMain').href=wa('Hola AUFRED, quisiera información.');$('waOrl').href=wa('Hola AUFRED, quisiera agendar una cita en su oficina de Orlando.');
 const mb=$('menuBtn'),menu=$('menu');
 document.addEventListener('click',e=>{if(!e.target.closest('header nav')){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
