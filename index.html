@@ -40,6 +40,13 @@ button,input,select,textarea{font-family:var(--sans)}
 .rprev{left:-23px}.rnext{right:-23px}
 @media(max-width:1000px){.grid.rail>*{flex-basis:calc((100% - 36px)/3)}}
 @media(max-width:700px){.grid.rail{gap:12px}.grid.rail>*{flex-basis:64%}.rbtn{width:38px;height:38px;font-size:24px}.rprev{left:-6px}.rnext{right:-6px}}
+
+.schips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 6px}
+.schips button{border:1px solid #174C3C55;background:transparent;color:#174C3C;font:500 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.schips button:hover{border-color:#174C3C}
+.schips button[aria-pressed=true]{background:#174C3C;color:#E9D3A6;border-color:#174C3C}
+.grid.rail>.empty-cat{flex:0 0 100%}
+@media(max-width:700px){.schips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:18px -16px 4px;padding:0 16px}.schips::-webkit-scrollbar{display:none}.schips button{flex:none;padding:10px 16px;font-size:12px}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -213,7 +220,8 @@ header ul a:hover{color:var(--gold)}
 <style>.stock{background:var(--bg);border-top:1px solid #C5A46D44}</style>
 <section class="sec stock" id="stock">
  <div class="wrap">
-  <div class="vh"><h2>Todo el stock disponible</h2><p class="vsub">Todas nuestras piezas en un solo lugar</p></div>
+  <div class="vh"><h2>Todo el stock disponible</h2><p class="vsub">Elige qué quieres ver</p></div>
+  <div class="schips" id="schips" role="tablist" aria-label="Tipo de pieza"></div>
   <div class="lvbar" style="justify-content:center"><div class="opts"><select id="sort2" aria-label="Ordenar"><option value="dest">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select><span id="nStock"></span></div></div>
   <div class="railw"><button class="rbtn rprev" data-r="stockGrid" aria-label="Anteriores">‹</button><div class="grid rail" id="stockGrid"></div><button class="rbtn rnext" data-r="stockGrid" aria-label="Siguientes">›</button></div>
  </div>
@@ -419,7 +427,10 @@ function drawGrid(){let l=items.map((it,i)=>({it,i})).filter(o=>cur==='Todas'||o
  if(!l.length){$('grid').innerHTML=`<div class="empty-cat"><h3>${cur}</h3><p>Muy pronto tendremos ${cur.toLowerCase()} disponibles aquí. Escríbenos por WhatsApp para preguntar por piezas disponibles.</p><a class="btn" href="${wa('Hola AUFRED, quisiera ver '+cur.toLowerCase()+' disponibles.')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;return}
  $('grid').innerHTML=l.map(cardH).join('')}
 function cardH({it,i}){return `<article class="card"><button class="pic" data-v="${i}" aria-label="Ver ${it.n}">${pic(it)}</button><div class="txt"><small>${it.cd?'Cadena con dije':it.c==='Sets'?'Set':it.c==='Cadenas'?'Cadena':it.c.replace(/s$/,'')}</small><h3>${it.n}</h3><div class="meta">${it.meta}</div><div class="price">${usd(it.p)}</div><button class="btn" data-add="${i}">Añadir al carrito</button></div></article>`}
-function drawStock(){let l=items.map((it,i)=>({it,i}));const so=$('sort2').value;if(so==='asc')l.sort((a,b)=>a.it.p-b.it.p);if(so==='desc')l.sort((a,b)=>b.it.p-a.it.p);$('nStock').textContent=l.length+' piezas disponibles';$('stockGrid').innerHTML=l.map(cardH).join('')}
+let scat='Cadenas';
+function drawChips(){$('schips').innerHTML=cats.slice(1).map(c=>`<button role="tab" data-sc="${c}" aria-pressed="${c===scat}">${c}</button>`).join('')}
+$('schips').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;scat=b.dataset.sc;drawChips();drawStock()});
+function drawStock(){let l=items.map((it,i)=>({it,i})).filter(x=>x.it.c===scat);const so=$('sort2').value;if(so==='asc')l.sort((a,b)=>a.it.p-b.it.p);if(so==='desc')l.sort((a,b)=>b.it.p-a.it.p);$('nStock').textContent=l.length?l.length+(l.length===1?' pieza disponible':' piezas disponibles'):'';$('stockGrid').innerHTML=l.length?l.map(cardH).join(''):`<div class="empty-cat"><h3>${scat}</h3><p>Muy pronto tendremos ${scat.toLowerCase()} disponibles aquí. Escríbenos por WhatsApp para preguntar por piezas disponibles.</p><a class="btn" href="${wa('Hola AUFRED, quisiera ver '+scat.toLowerCase()+' disponibles.')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`}
 const icons={
  Dijes:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M22 12 Q50 52 78 12"/><circle cx="50" cy="40" r="4"/><path d="M50 46 L64 64 L50 88 L36 64 Z"/></svg>`,
  Aretes:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M32 26a14 20 0 1 0 1 0"/><path d="M68 26a14 20 0 1 0 1 0"/><circle cx="32" cy="70" r="4" fill="${G}"/><circle cx="68" cy="70" r="4" fill="${G}"/></svg>`,
@@ -511,7 +522,7 @@ document.querySelectorAll('.grid.rail').forEach(sc=>{const w=sc.parentElement,p=
  addEventListener('pointerup',()=>{if(!down)return;down=0;sc.classList.remove('drag')});
  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
  sc.addEventListener('dragstart',e=>e.preventDefault());upd()});
-drawTabs();drawGrid();drawTiles();drawStock();$('sort2').addEventListener('change',drawStock);drawCart();
+drawTabs();drawGrid();drawTiles();drawChips();drawStock();$('sort2').addEventListener('change',drawStock);drawCart();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
