@@ -47,6 +47,12 @@ button,input,select,textarea{font-family:var(--sans)}
 .schips button[aria-pressed=true]{background:#174C3C;color:#E9D3A6;border-color:#174C3C}
 .grid.rail>.empty-cat{flex:0 0 100%}
 @media(max-width:700px){.schips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:18px -16px 4px;padding:0 16px}.schips::-webkit-scrollbar{display:none}.schips button{flex:none;padding:10px 16px;font-size:12px}}
+
+.rbtn{display:none!important}
+.rbar{position:relative;height:4px;max-width:420px;margin:14px auto 0;border-radius:4px;background:#d8d9d1;cursor:pointer;touch-action:none}
+.rbar::before{content:"";position:absolute;inset:-10px 0}
+.rbar span{position:absolute;top:0;left:0;height:100%;border-radius:4px;background:linear-gradient(90deg,#a88449,#C5A46D,#e0c48f);box-shadow:0 0 8px #C5A46D66}
+@media(max-width:700px){.rbar{max-width:none;margin:12px 6px 0}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -213,7 +219,7 @@ header ul a:hover{color:var(--gold)}
  <div class="wrap" id="listView" hidden>
   <div class="lvbar"><button class="back" id="backBtn">← Todas las colecciones</button><div class="opts"><select id="sort" aria-label="Ordenar"><option value="dest">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select><span id="nItems"></span></div></div>
   <div class="tabs" id="tabs"></div>
-  <div class="railw"><button class="rbtn rprev" data-r="grid" aria-label="Anteriores">‹</button><div class="grid rail" id="grid"></div><button class="rbtn rnext" data-r="grid" aria-label="Siguientes">›</button></div>
+  <div class="railw"><div class="grid rail" id="grid"></div><div class="rbar" aria-hidden="true"><span></span></div></div>
  </div>
 </section>
 
@@ -223,7 +229,7 @@ header ul a:hover{color:var(--gold)}
   <div class="vh"><h2>Todo el stock disponible</h2><p class="vsub">Elige qué quieres ver</p></div>
   <div class="schips" id="schips" role="tablist" aria-label="Tipo de pieza"></div>
   <div class="lvbar" style="justify-content:center"><div class="opts"><select id="sort2" aria-label="Ordenar"><option value="dest">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select><span id="nStock"></span></div></div>
-  <div class="railw"><button class="rbtn rprev" data-r="stockGrid" aria-label="Anteriores">‹</button><div class="grid rail" id="stockGrid"></div><button class="rbtn rnext" data-r="stockGrid" aria-label="Siguientes">›</button></div>
+  <div class="railw"><div class="grid rail" id="stockGrid"></div><div class="rbar" aria-hidden="true"><span></span></div></div>
  </div>
 </section>
 
@@ -512,16 +518,17 @@ menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remo
  requestAnimationFrame(fly)}
 $('yr').textContent=new Date().getFullYear();
 
-document.querySelectorAll('.grid.rail').forEach(sc=>{const w=sc.parentElement,p=w.querySelector('.rprev'),n=w.querySelector('.rnext');
- const upd=()=>{const max=sc.scrollWidth-sc.clientWidth;p.disabled=sc.scrollLeft<4;n.disabled=sc.scrollLeft>max-4};
- const step=d=>{const c=sc.firstElementChild;sc.scrollBy({left:d*((c?c.offsetWidth:300)+18),behavior:'smooth'})};
- p.onclick=()=>step(-1);n.onclick=()=>step(1);sc.addEventListener('scroll',upd,{passive:true});new ResizeObserver(upd).observe(sc);new MutationObserver(()=>{sc.scrollLeft=0;upd()}).observe(sc,{childList:true});
- let down=0,moved=0,sx=0,sl=0;
- sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('button'))return;down=1;moved=0;sx=e.clientX;sl=sc.scrollLeft});
- addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>6){moved=1;sc.classList.add('drag')}if(moved)sc.scrollLeft=sl-dx});
- addEventListener('pointerup',()=>{if(!down)return;down=0;sc.classList.remove('drag')});
+document.querySelectorAll('.grid.rail').forEach(sc=>{const w=sc.parentElement,bar=w.querySelector('.rbar'),th=bar.firstElementChild;
+ const upd=()=>{const bw=bar.clientWidth,max=sc.scrollWidth-sc.clientWidth,tw=Math.max(36,bw*sc.clientWidth/Math.max(1,sc.scrollWidth));th.style.width=tw+'px';th.style.transform=`translateX(${max>0?sc.scrollLeft/max*(bw-tw):0}px)`;bar.style.visibility=max>2?'visible':'hidden'};
+ sc.addEventListener('scroll',upd,{passive:true});new ResizeObserver(upd).observe(sc);new MutationObserver(()=>{sc.scrollLeft=0;upd()}).observe(sc,{childList:true});addEventListener('resize',upd);
+ const toX=x=>{const r=bar.getBoundingClientRect(),tw=th.offsetWidth,max=sc.scrollWidth-sc.clientWidth;sc.style.scrollBehavior='auto';sc.style.scrollSnapType='none';sc.scrollLeft=Math.min(1,Math.max(0,(x-r.left-tw/2)/Math.max(1,r.width-tw)))*max};
+ bar.addEventListener('pointerdown',e=>{bar.setPointerCapture(e.pointerId);toX(e.clientX);const mv=ev=>toX(ev.clientX),up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);sc.style.scrollBehavior='';sc.style.scrollSnapType=''};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
+ let down=0,moved=0,sx=0,sl=0,lx=0,lt=0,v=0,raf=0;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;cancelAnimationFrame(raf);down=1;moved=0;sx=lx=e.clientX;sl=sc.scrollLeft;lt=performance.now();v=0});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>6&&!moved){moved=1;sc.classList.add('drag')}if(moved){sc.scrollLeft=sl-dx;const t=performance.now();v=(e.clientX-lx)/Math.max(1,t-lt);lx=e.clientX;lt=t}});
+ addEventListener('pointerup',()=>{if(!down)return;down=0;if(!moved){sc.classList.remove('drag');return}let vel=v*16;const glide=()=>{sc.scrollLeft-=vel;vel*=.94;if(Math.abs(vel)>.4)raf=requestAnimationFrame(glide);else sc.classList.remove('drag')};raf=requestAnimationFrame(glide)});
  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
- sc.addEventListener('dragstart',e=>e.preventDefault());upd()});
+ sc.addEventListener('dragstart',e=>e.preventDefault());setTimeout(upd,300)});
 drawTabs();drawGrid();drawTiles();drawChips();drawStock();$('sort2').addEventListener('change',drawStock);drawCart();
 }
 </script>
