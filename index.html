@@ -74,6 +74,10 @@ header .ic .hico{width:28px!important;height:28px!important;color:#D9BD86}header
 .vlink:hover{color:#B8924F}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vgrid{gap:40px 16px}.vic{width:46px;height:46px}.vcard h3{font-size:24px}.vcard p{font-size:14.5px}.vlink{font-size:11.5px;letter-spacing:.08em}}
+.langb{display:flex;align-items:center;gap:4px;height:34px;padding:0 12px;margin:auto 6px auto 0;border:1px solid #C5A46D99;border-radius:999px;background:transparent;color:#D9BD86;font:600 12.5px var(--sans);letter-spacing:.1em;cursor:pointer;transition:background .2s,color .2s}
+.langb .lc{color:#fff}.langb .sep{opacity:.45}.langb .lo{opacity:.75}.langb:hover{background:#C5A46D;color:#10382D}.langb:hover .lc,.langb:hover .lo{color:#10382D;opacity:1}
+@media(max-width:700px){.langb{height:28px;padding:0 8px;font-size:11px;margin:auto 2px auto 4px}.langb .sep,.langb .lc{display:none}header .tools{gap:0}header .ic{width:40px!important}}
+@media(max-width:420px){.brand b{font-size:22px!important}.brand img{width:40px!important;height:40px!important}.brand{gap:7px!important}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -122,7 +126,7 @@ header ul a:hover{color:var(--gold)}
   </nav>
   <a class="brand" href="#inicio"><img src="logo-sm.jpg" alt=""><span><b>AUFRED</b><small>JEWELRY</small></span></a>
   <div class="tools">
-   <a class="ic" href="https://www.instagram.com/aufred_jewelry/" aria-label="Instagram"><svg class="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
+   <button class="langb" id="langBtn" type="button" aria-label="Cambiar idioma"><span class="lc">ES</span><span class="sep">/</span><span class="lo">EN</span></button><a class="ic" href="https://www.instagram.com/aufred_jewelry/" aria-label="Instagram"><svg class="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
    <button class="ic" id="cartBtn" aria-label="Abrir carrito"><svg class="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.3"/><circle cx="9.6" cy="20" r="1.4"/><circle cx="17.4" cy="20" r="1.4"/></svg><span id="count"></span></button>
   </div>
  </div>
@@ -556,5 +560,82 @@ drawTabs();drawGrid();drawTiles();drawChips();drawStock();$('sort2').addEventLis
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>(()=>{
+const D={
+"Envíos a nivel nacional":"Nationwide shipping","Paga con tarjeta, Zelle o a plazos":"Pay by card, Zelle or in installments",
+"MENÚ":"MENU","CADENAS":"CHAINS","DIJES":"PENDANTS","ARETES":"EARRINGS","PULSERAS":"BRACELETS","ANILLOS":"RINGS","SETS":"SETS","RELOJES":"WATCHES","TODO EL STOCK":"FULL STOCK","CONTACTO":"CONTACT",
+"Especialistas en oro 18k":"18k Gold Specialists","Encuentra tu pieza perfecta":"Find your perfect piece","Elige una colección":"Choose a collection",
+"Cadenas":"Chains","Dijes":"Pendants","Aretes":"Earrings","Pulseras":"Bracelets","Anillos":"Rings","Sets":"Sets","Relojes":"Watches","Todas":"All",
+"Dije":"Pendant","Arete":"Earring","Pulsera":"Bracelet","Anillo":"Ring","Reloje":"Watch","Cadena":"Chain","Cadena con dije":"Chain with pendant","Set":"Set",
+"Próximamente":"Coming soon","← Todas las colecciones":"← All collections","Destacados":"Featured","Precio: menor a mayor":"Price: low to high","Precio: mayor a menor":"Price: high to low",
+"Añadir al carrito":"Add to cart","Añadido ✓":"Added ✓","Todo el stock disponible":"All available stock","Elige qué quieres ver":"Choose what you'd like to see",
+"Atención al cliente en Orlando, Florida":"Customer service in Orlando, Florida","Una experiencia privada y exclusiva":"A private and exclusive experience",
+"Disfrute de una atención personalizada en nuestra oficina privada, donde podrá conocer nuestras joyas y recibir su compra personalmente en un ambiente discreto, elegante y seguro. Atención bajo cita previa.":"Enjoy personalized service in our private office, where you can see our jewelry and receive your purchase in person in a discreet, elegant and secure setting. By appointment only.",
+"Agenda tu cita por WhatsApp":"Book your appointment on WhatsApp","Contacto":"Contact","Llámanos o escríbenos para cualquier pregunta sobre una pieza o tu pedido.":"Call or message us with any question about a piece or your order.",
+"TELÉFONO · WHATSAPP":"PHONE · WHATSAPP","CORREO":"EMAIL",
+"Autenticidad 18K":"18K Authenticity","Especialistas en oro de 18 quilates. Autenticidad, calidad y distinción en cada pieza.":"Specialists in 18-karat gold. Authenticity, quality and distinction in every piece.","DESCUBRIR MÁS":"DISCOVER MORE",
+"Envíos seguros":"Secure shipping","Cuidamos cada detalle para que sus joyas lleguen a su destino con seguridad y discreción.":"We take care of every detail so your jewelry arrives safely and discreetly.","MÁS INFORMACIÓN":"MORE INFORMATION",
+"Una experiencia privada":"A private experience","Atención personalizada y entrega presencial en nuestro espacio privado, bajo cita previa.":"Personalized service and in-person delivery in our private space, by appointment.","RESERVAR CITA":"BOOK AN APPOINTMENT",
+"La icónica caja verde":"The iconic green box","Cada joya se presenta en nuestro exclusivo empaque Aufred, diseñado para convertir cada entrega en un momento inolvidable.":"Every piece comes in our exclusive Aufred packaging, designed to turn every delivery into an unforgettable moment.","LA EXPERIENCIA AUFRED":"THE AUFRED EXPERIENCE",
+"Garantía y confianza":"Guarantee and trust","Certificado de autenticidad y nuestro compromiso con la calidad de cada joya.":"Certificate of authenticity and our commitment to the quality of every piece.",
+"A su entera disposición":"At your service","Asesoramiento personalizado para ayudarle a encontrar la pieza perfecta.":"Personalized advice to help you find the perfect piece.",
+"MÉTODOS DE PAGO":"PAYMENT METHODS","FINANCIAMIENTO":"FINANCING",
+"Pellizca, usa la rueda o toca dos veces para acercar. Arrastra para moverte por la foto.":"Pinch, scroll or double-tap to zoom. Drag to move around the photo.",
+"Tu carrito":"Your cart","Tu carrito está vacío.":"Your cart is empty.","Finalizar compra":"Checkout","Nombre y apellidos":"Full name","Correo electrónico":"Email","Teléfono":"Phone","Dirección de envío":"Shipping address","Ciudad y código postal":"City and ZIP code",
+"Hacemos envíos a nivel nacional. Te confirmamos el envío por WhatsApp o correo.":"We ship nationwide. We'll confirm your shipment by WhatsApp or email.",
+"Forma de pago":"Payment method","Tarjeta de débito o crédito":"Debit or credit card","Visa, Mastercard, American Express · pago seguro":"Visa, Mastercard, American Express · secure payment","Financiamiento":"Financing","Paga a plazos con Affirm, Klarna o Afterpay":"Pay in installments with Affirm, Klarna or Afterpay","Zelle o transferencia":"Zelle or bank transfer","Te enviamos los datos por WhatsApp":"We'll send you the details on WhatsApp",
+"Completa todos los campos.":"Please fill in all fields.","Pagar":"Pay","Volver al carrito":"Back to cart","Continuar":"Continue","Tu pedido":"Your order","Envío y pago":"Shipping and payment",
+"Al terminar, te confirmaremos el envío por correo.":"Once you're done, we'll confirm your shipment by email.","Enviar pedido por WhatsApp":"Send order on WhatsApp","Pagar con tarjeta":"Pay by card",
+"Envíanos tu pedido y te mandamos al momento el enlace de pago seguro con tarjeta.":"Send us your order and we'll send you a secure card payment link right away.","Envíanos tu pedido y te respondemos con los datos para pagar.":"Send us your order and we'll reply with the payment details.",
+"Preguntar por WhatsApp":"Ask on WhatsApp","Total":"Total",
+"Material":"Material","Tejido":"Style","Peso":"Weight","Largo":"Length","Marca":"Brand","Incluye":"Includes",
+"Abrir menú":"Open menu","Abrir carrito":"Open cart","Italia":"Italy","Ordenar":"Sort","Tipo de pieza":"Piece type","Oficina de AUFRED Jewelry en Orlando, Florida":"AUFRED Jewelry office in Orlando, Florida","Instagram de AUFRED":"AUFRED on Instagram","WhatsApp de AUFRED":"AUFRED on WhatsApp","Métodos de pago aceptados":"Accepted payment methods","Alejar":"Zoom out","Ver completa":"Fit to screen","Acercar":"Zoom in","Cerrar":"Close","Quitar uno":"Remove one","Añadir uno":"Add one","Ver pieza destacada":"View featured piece","Cambiar idioma":"Change language"
+};
+const NW=[["Tejido Versace","Versace weave"],["Tejido chino","Chinese weave"],["Tejido Chino","Chinese"],["Tejido Gucci","Gucci"],["Tres en Una","Three-in-One"],["Tres en una","Three-in-one"],["Cruz de Clavo","Nail Cross"],["Cruz de clavo","Nail cross"],["Cuerno Italiano","Italian Horn"],["Cuerno italiano","Italian horn"],["Corazón e Infinito","Heart & Infinity"],["Rico McPato","Scrooge McDuck"],["Collar y pulsera","Necklace & bracelet"],["Oro 18k","18k Gold"],["Corazón","Heart"],["Corona","Crown"],["Virgen","Virgin Mary"],["Tréboles","Clover"],["Perlas","Pearl"],["Cuerno","Horn"],["Ondulada","Wave"],["Militar","Military"],["Hilo","Thread"],["Cubana","Cuban"],["Marinera","Mariner"],["China","Chinese"],["Ojo","Eye"],[" con "," with "]];
+const nw=t=>{for(const [a,b] of NW)t=t.split(a).join(b);return t};
+const LC={cadenas:"chains",dijes:"pendants",aretes:"earrings",pulseras:"bracelets",anillos:"rings",sets:"sets",relojes:"watches"};
+const nameT=t=>{let m;
+ if(m=t.match(/^Cadena (.+?) con Dije (.+)$/))return nw(m[1])+" Chain with "+nw(m[2])+" Pendant";
+ if(m=t.match(/^Cadena ([^·]+?)( · .+)?$/))return nw(m[1])+" Chain"+(m[2]||"");
+ if(m=t.match(/^Set (.+)$/))return nw(m[1])+" Set";return null};
+function tr(t){if(D[t]!=null)return D[t];let m,r;
+ if(m=t.match(/^(\d+) piezas disponibles$/))return m[1]+" pieces available";
+ if(t==="1 pieza disponible")return "1 piece available";
+ if(m=t.match(/^(\d+) piezas?$/))return m[1]+(m[1]==="1"?" piece":" pieces");
+ if(m=t.match(/^Muy pronto tendremos (.+) disponibles aquí\. Escríbenos por WhatsApp para preguntar por piezas disponibles\.$/))return "New "+(LC[m[1]]||m[1])+" coming soon. Message us on WhatsApp to ask about available pieces.";
+ if(m=t.match(/^Total a pagar: (.+?)\. Pulsa para ir a la página de pago seguro con tarjeta\.$/))return "Total due: "+m[1]+". Tap to go to the secure card payment page.";
+ if(m=t.match(/^Ver (.+)$/))return "View "+tr(m[1]);
+ if((m=t.match(/^(.+) AUFRED Jewelry$/))&&D[m[1]])return D[m[1]]+" AUFRED Jewelry";
+ if(r=nameT(t))return r;
+ if(/Oro 18k|Collar y pulsera|Tejido|Corazón|Corona|Virgen|Cruz|Cuerno|Ojo|Rico McPato|Ondulada|Militar\b|Tres en/.test(t))return nw(t);
+ return t}
+const ATTR=['aria-label','placeholder','title','alt'];
+const tOrig=new Map(),aOrig=new Map();let L='es',busy=false;
+function doText(n){if(n.parentElement&&n.parentElement.closest('script,style'))return;const v=n.nodeValue;if(!/[A-Za-zÁÉÍÓÚáéíóúñ]/.test(v))return;const p=tOrig.get(n);if(p&&L==='en'&&p.en!==null&&v===p.en)return;
+ if(!p||(L==='en'&&v!==p.en))tOrig.set(n,{es:v,en:null});
+ const o=tOrig.get(n);if(L==='en'){const k=v.trim(),x=tr(k);const nv=x===k?v:v.replace(k,x);o.en=nv;if(nv!==v)n.nodeValue=nv}}
+function doEl(e){for(const a of ATTR){if(!e.hasAttribute(a))continue;const v=e.getAttribute(a);let m=aOrig.get(e);if(!m){m={};aOrig.set(e,m)}if(m[a]&&L==='en'&&m[a].en!==null&&v===m[a].en)continue;
+ if(!m[a]||(L==='en'&&v!==m[a].en))m[a]={es:v,en:null};if(L==='en'){const x=tr(v);m[a].en=x;if(x!==v)e.setAttribute(a,x)}}}
+function walk(root){if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;doEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){n.nodeType===3?doText(n):doEl(n)}}
+const mo=new MutationObserver(ms=>{if(busy||L!=='en')return;busy=true;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')doText(m.target);else doEl(m.target)}busy=false});
+function setLang(l){busy=true;L=l;document.documentElement.lang=l;
+ if(l==='es'){tOrig.forEach((o,n)=>{if(n.isConnected&&o.en!==null&&n.nodeValue===o.en)n.nodeValue=o.es;o.en=null});aOrig.forEach((m,e)=>{for(const a in m){if(m[a].en!==null&&e.getAttribute(a)===m[a].en)e.setAttribute(a,m[a].es);m[a].en=null}})}
+ else walk(document.body);
+ busy=false;try{localStorage.setItem('aufredLang',l)}catch(e){}
+ const b=document.getElementById('langBtn');if(b){b.querySelector('.lo').textContent=l==='es'?'EN':'ES';b.querySelector('.lc').textContent=l==='es'?'ES':'EN'}}
+// WhatsApp messages in English
+const WA={"Hola AUFRED, quisiera información.":"Hi AUFRED, I'd like some information.","Hola AUFRED, quisiera agendar una cita en su oficina de Orlando.":"Hi AUFRED, I'd like to book an appointment at your Orlando office.","Hola AUFRED, quisiera reservar una cita.":"Hi AUFRED, I'd like to book an appointment.","Hola AUFRED, quisiera más información sobre los envíos.":"Hi AUFRED, I'd like more information about shipping."};
+function trWA(msg){if(WA[msg])return WA[msg];let m;if(m=msg.match(/^Hola AUFRED, quisiera ver (.+) disponibles\.$/))return "Hi AUFRED, I'd like to see available "+(LC[m[1]]||m[1])+".";
+ return msg.replace('Hola AUFRED, nuevo pedido:','Hi AUFRED, new order:').replace(/^• (\d+) x (.+) \((.+)\)$/gm,(_,q,n,p)=>`• ${q} x ${tr(n)} (${p})`).replace('\nNombre: ','\nName: ').replace('\nCorreo: ','\nEmail: ').replace('\nTeléfono: ','\nPhone: ').replace('\nEnvío: ','\nShipping: ').replace('\nPago: Zelle o transferencia','\nPayment: Zelle or bank transfer').replace('\nPago: financiamiento (Affirm, Klarna o Afterpay)','\nPayment: financing (Affirm, Klarna or Afterpay)').replace('\nPago: tarjeta','\nPayment: card')}
+const fixUrl=u=>{try{const x=new URL(u);if(!/wa\.me|whatsapp/.test(x.host))return u;const t=x.searchParams.get('text');if(t){x.searchParams.set('text',trWA(t));return x.toString()}}catch(e){}return u};
+document.addEventListener('click',e=>{if(L!=='en')return;const a=e.target.closest&&e.target.closest('a[href]');if(a&&/wa\.me|whatsapp/.test(a.href)){const o=a.href,n=fixUrl(o);if(n!==o){a.href=n;setTimeout(()=>{busy=true;a.href=o;busy=false},500)}}},true);
+const wo=window.open;window.open=function(u,...r){return wo.call(this,L==='en'&&typeof u==='string'?fixUrl(u):u,...r)};
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+document.getElementById('langBtn').addEventListener('click',()=>setLang(L==='es'?'en':'es'));
+let saved=null;try{saved=localStorage.getItem('aufredLang')}catch(e){}
+const start=saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+if(start==='en')setTimeout(()=>setLang('en'),0);else setLang('es');
+})();
+</script>
 </body>
 </html>
