@@ -66,7 +66,9 @@ header ul a:hover{color:var(--gold)}
     <li><a href="#tienda" data-cat="Dijes">DIJES</a></li>
     <li><a href="#tienda" data-cat="Aretes">ARETES</a></li>
     <li><a href="#tienda" data-cat="Pulseras">PULSERAS</a></li>
+    <li><a href="#tienda" data-cat="Anillos">ANILLOS</a></li>
     <li><a href="#tienda" data-cat="Sets">SETS</a></li>
+    <li><a href="#tienda" data-cat="Relojes">RELOJES</a></li>
     <li><a href="#stock">TODO EL STOCK</a></li>
     <li><a href="#contacto">CONTACTO</a></li>
    </ul>
@@ -147,14 +149,15 @@ header ul a:hover{color:var(--gold)}
 .opts select{font:400 14px var(--sans);min-height:40px;padding:0 8px;background:none;border:0;border-bottom:1px solid var(--lgray);color:var(--ink)}
 .vbtn{min-height:40px;padding:0 4px;border:0;border-bottom:1px solid var(--lgray);background:none;font:400 14px var(--sans);cursor:pointer;color:var(--ink)}
 .vsub{color:var(--ink2);margin:10px 0 0;font-size:15px}
-.ctiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;position:relative}
+.ctiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:30px calc(-1 * min(80px,max(0px,(100vw - 1180px)/2))) 0;position:relative}
+@media(min-width:701px){.ctile i{display:none!important}.ctile small{font-size:10.5px!important;letter-spacing:.1em!important}}
 .ctile{grid-column:span 1;position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;text-decoration:none;color:#fff;background:#eef0ec;cursor:pointer;border:0;padding:0;font:inherit;text-align:left;box-shadow:0 24px 40px -30px #10382D99}
 
 .ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .ctile:hover img{transform:scale(1.06)}
 .ctile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,34,0) 45%,rgba(11,42,34,.85) 100%)}
 .ctile .ct{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:10px}
-.ctile b{display:block;font:400 clamp(24px,2.1vw,32px)/1 var(--disp);color:#fff}
+.ctile b{display:block;font:400 clamp(22px,1.8vw,30px)/1 var(--disp);color:#fff}
 .ctile small{display:block;font:500 12px var(--sans);letter-spacing:.14em;color:#e9dcc0;margin-top:6px;text-transform:uppercase}
 .ctile i{font-style:normal;width:36px;height:36px;border-radius:50%;border:1px solid #e9dcc0aa;display:grid;place-items:center;color:#fff;flex:none;transition:background .3s}
 .ctile:hover i{background:var(--gold);border-color:var(--gold);color:var(--dgreen)}
@@ -393,7 +396,7 @@ const items=[
 const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const pic=it=>it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy">`:art[it.a];
 const $=id=>document.getElementById(id);
-const cats=['Todas','Cadenas','Dijes','Aretes','Pulseras','Sets'];let sort='dest';
+const cats=['Todas','Cadenas','Dijes','Aretes','Pulseras','Anillos','Sets','Relojes'];let sort='dest';
 let cur='Todas',cart={},open=null;
 try{cart=JSON.parse(localStorage.getItem('aufredCart2'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('aufredCart2',JSON.stringify(cart))}catch(e){}};
@@ -409,7 +412,7 @@ const icons={
  Aretes:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M32 26a14 20 0 1 0 1 0"/><path d="M68 26a14 20 0 1 0 1 0"/><circle cx="32" cy="70" r="4" fill="${G}"/><circle cx="68" cy="70" r="4" fill="${G}"/></svg>`,
  Pulseras:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><ellipse cx="50" cy="52" rx="34" ry="20"/><ellipse cx="50" cy="52" rx="34" ry="20" stroke-dasharray="3 6" transform="translate(0 6)" opacity=".6"/><circle cx="50" cy="72" r="4" fill="${G}"/></svg>`,
  Sets:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M18 12 Q42 56 66 12"/><circle cx="42" cy="38" r="4" fill="${G}"/><ellipse cx="66" cy="76" rx="20" ry="11"/><circle cx="66" cy="87" r="3" fill="${G}"/></svg>`};
-const covers={Cadenas:'portada-cadenas.jpg',Pulseras:'portada-pulseras.jpg'},coverPos={Cadenas:'50% 20%',Pulseras:'50% 50%'};
+const covers={Cadenas:'portada-cadenas.jpg',Dijes:'portada-dijes.jpg',Aretes:'portada-aretes.jpg',Pulseras:'portada-pulseras.jpg',Anillos:'portada-anillos.jpg',Sets:'portada-sets.jpg',Relojes:'portada-relojes.jpg'},coverPos={Cadenas:'50% 20%',Dijes:'40% 50%',Aretes:'35% 50%',Pulseras:'50% 50%',Anillos:'45% 50%',Sets:'45% 50%',Relojes:'38% 50%'};
 function drawTiles(){$('ctiles').innerHTML=cats.slice(1).map(c=>{const live=c==='Cadenas',n=items.filter(i=>i.c===c).length;return `<button class="ctile" data-cat="${c}" aria-label="Ver ${c}">${covers[c]?`<img src="${covers[c]}" alt="${c} AUFRED Jewelry" loading="lazy" style="object-fit:cover;object-position:${coverPos[c]}">`:`<span class="ph">${icons[c]}</span>`}<span class="ct"><span><b>${c}</b><small>${live?n+' piezas':'Próximamente'}</small></span><i>→</i></span></button>`}).join('')}
 function showList(on){$('listView').hidden=!on;$('catView').hidden=on;$('vsub').textContent=on?cur:'Elige una colección'}
 function setCat(c){cur=c;drawTabs();drawGrid();showList(true);requestAnimationFrame(()=>document.getElementById('tienda').scrollIntoView({behavior:'smooth'}))}
