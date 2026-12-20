@@ -83,6 +83,8 @@ header .ic .hico{width:28px!important;height:28px!important;color:#D9BD86}header
 .hero-aufred .vwrap{display:flex;flex-direction:column;align-items:center;padding-top:clamp(20px,3vw,44px)}
 .hero-aufred .vwrap video.sqv{aspect-ratio:1/1!important;width:min(640px,68vh,90vw)!important;height:auto!important;max-height:none!important;object-fit:cover;transform:none!important;border-radius:6px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)!important}
 .hero-aufred .vwrap .vtag{position:relative!important;top:auto!important;margin-top:clamp(14px,2vw,26px)!important}
+#banner::-webkit-media-controls,#banner::-webkit-media-controls-start-playback-button,#banner::-webkit-media-controls-overlay-play-button,#banner::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
+.hero-aufred .vwrap img.sqv{display:block;aspect-ratio:1/1;width:min(640px,68vh,90vw);height:auto;object-fit:cover;border-radius:6px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -187,7 +189,7 @@ header ul a:hover{color:var(--gold)}
 
 </style>
 <section class="hero-aufred">
-  <div class="vwrap"><video id="banner" class="sqv" autoplay muted loop playsinline preload="auto" poster="banner-cadenas-hd.jpg">
+  <div class="vwrap"><video id="banner" class="sqv" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="banner-cadenas-hd.jpg">
     <source src="banner-cadenas-hd2.mp4" type="video/mp4">
   </video><p class="vtag"><span class="gt">Especialistas en oro 18k<svg class="itf" viewBox="0 0 60 42" aria-label="Italia"><defs><clipPath id="fw"><path d="M2 6 C14 0 24 10 36 5 S54 2 58 4 L58 36 C46 34 36 42 24 37 S8 34 2 38 Z"/></clipPath><linearGradient id="fs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#000" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><g clip-path="url(#fw)"><rect width="20.7" height="42" fill="#009246"/><rect x="20.7" width="18.6" height="42" fill="#f4f5f0"/><rect x="39.3" width="20.7" height="42" fill="#ce2b37"/><rect width="60" height="42" fill="url(#fs)"/></g></svg></span></p></div>
 </section>
@@ -537,7 +539,12 @@ const mb=$('menuBtn'),menu=$('menu');
 document.addEventListener('click',e=>{if(!e.target.closest('header nav')){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
-{const v=$('banner');if(v){v.muted=true;const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};v.addEventListener('ended',()=>{v.currentTime=0;go()});v.addEventListener('pause',()=>{if(!document.hidden)setTimeout(go,150)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});v.addEventListener('stalled',go);go()}}
+{const v=$('banner');if(v){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;v.controls=false;
+ let swapped=false;const swap=()=>{if(swapped||!v.paused)return;swapped=true;const im=new Image();im.src='banner-cadenas.webp';im.alt='AUFRED Jewelry';im.className=v.className;im.decoding='async';im.onload=()=>{v.replaceWith(im)}};
+ const go=()=>{if(swapped)return;const p=v.play();if(p&&p.catch)p.catch(()=>swap())};
+ v.addEventListener('ended',()=>{v.currentTime=0;go()});v.addEventListener('pause',()=>{if(!document.hidden)setTimeout(go,150)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});v.addEventListener('stalled',go);
+ ['pointerdown','touchstart','scroll','keydown'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));
+ go();setTimeout(()=>{if(v.paused)swap()},1800)}}
 {const pn=document.querySelector('.panel'),Ls=[...document.querySelectorAll('.flL')],Rs=[...document.querySelectorAll('.flR')],ps=[...document.querySelectorAll('.fl path')];
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let intro=0,last=-1;const t0=performance.now();
  function fly(t){if(!pn)return;intro=Math.min(1,(t-t0)/1200);intro=1-Math.pow(1-intro,3);
