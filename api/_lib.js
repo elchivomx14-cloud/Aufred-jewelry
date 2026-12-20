@@ -3,6 +3,7 @@
 //   ADMIN_EMAIL     correo del dueño para entrar al panel
 //   ADMIN_PASSWORD  clave del panel (mínimo 10 caracteres)
 //   GITHUB_TOKEN    token de GitHub con permiso "Contents: Read and write" solo en este repositorio
+//   VERCEL_TOKEN    (recomendado) token de Vercel para que cada cambio se publique al momento
 // Opcionales: GITHUB_REPO (por defecto elchivomx14-cloud/Aufred-jewelry), GITHUB_BRANCH (main), SESSION_SECRET
 "use strict";
 const crypto = require("crypto");
@@ -132,7 +133,22 @@ async function commit(head, db, images, message) {
   const t = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
   const c = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message: "Panel: " + message, tree: t.sha, parents: [head] }) });
   await gh("/git/refs/heads/" + BRANCH, { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
+  await deploy(c.sha);
   return c.sha;
+}
+// Si existe VERCEL_TOKEN, pide a Vercel que publique este commit (por si GitHub no avisa a Vercel).
+async function deploy(sha) {
+  if (!process.env.VERCEL_TOKEN) return false;
+  const [org, repo] = REPO.split("/");
+  try {
+    const r = await fetch("https://api.vercel.com/v13/deployments?teamId=" + encodeURIComponent(process.env.VERCEL_TEAM_ID || "team_PgqkzcVS1okx3xmaH7YKWJs1"), {
+      method: "POST",
+      headers: { Authorization: "Bearer " + process.env.VERCEL_TOKEN, "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "aufred-jewelry", project: process.env.VERCEL_PROJECT_ID || "prj_NtHqphMO4Q74pcWdu3O6ghiFR4pR", target: "production", gitSource: { type: "github", org, repo, ref: BRANCH, sha } })
+    });
+    if (!r.ok) console.error("Vercel deploy", r.status, (await r.text()).slice(0, 200));
+    return r.ok;
+  } catch (e) { console.error("Vercel deploy", e && e.message); return false; }
 }
 
 module.exports = { configError, makeCookie, clearCookie, isAuthed, safeEq, send, sameOriginPost, body, cleanItem, cleanSite, cleanDb, readDb, commit, ID_RE, CATS };
