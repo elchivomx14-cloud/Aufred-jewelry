@@ -78,6 +78,11 @@ header .ic .hico{width:28px!important;height:28px!important;color:#D9BD86}header
 .langb .lc{color:#fff}.langb .sep{opacity:.45}.langb .lo{opacity:.75}.langb:hover{background:#C5A46D;color:#10382D}.langb:hover .lc,.langb:hover .lo{color:#10382D;opacity:1}
 @media(max-width:700px){.langb{height:28px;padding:0 8px;font-size:11px;margin:auto 2px auto 4px}.langb .sep,.langb .lc{display:none}header .tools{gap:0}header .ic{width:40px!important}}
 @media(max-width:420px){.brand b{font-size:22px!important}.brand img{width:40px!important;height:40px!important}.brand{gap:7px!important}}
+
+/* banner cuadrado (video de cadenas) */
+.hero-aufred .vwrap{display:flex;flex-direction:column;align-items:center;padding-top:clamp(20px,3vw,44px)}
+.hero-aufred .vwrap video.sqv{aspect-ratio:1/1!important;width:min(560px,62vh,86vw)!important;height:auto!important;max-height:none!important;object-fit:cover;transform:none!important;border-radius:6px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)!important}
+.hero-aufred .vwrap .vtag{position:relative!important;top:auto!important;margin-top:clamp(14px,2vw,26px)!important}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -182,8 +187,8 @@ header ul a:hover{color:var(--gold)}
 
 </style>
 <section class="hero-aufred">
-  <div class="vwrap"><video id="banner" autoplay muted loop playsinline preload="auto" poster="aufred-banner.jpg">
-    <source src="AUFRED_banner_loop.mp4" type="video/mp4">
+  <div class="vwrap"><video id="banner" class="sqv" autoplay muted loop playsinline preload="auto" poster="banner-cadenas.jpg">
+    <source src="banner-cadenas.mp4" type="video/mp4">
   </video><p class="vtag"><span class="gt">Especialistas en oro 18k<svg class="itf" viewBox="0 0 60 42" aria-label="Italia"><defs><clipPath id="fw"><path d="M2 6 C14 0 24 10 36 5 S54 2 58 4 L58 36 C46 34 36 42 24 37 S8 34 2 38 Z"/></clipPath><linearGradient id="fs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#000" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><g clip-path="url(#fw)"><rect width="20.7" height="42" fill="#009246"/><rect x="20.7" width="18.6" height="42" fill="#f4f5f0"/><rect x="39.3" width="20.7" height="42" fill="#ce2b37"/><rect width="60" height="42" fill="url(#fs)"/></g></svg></span></p></div>
 </section>
 
