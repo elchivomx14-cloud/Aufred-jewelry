@@ -419,7 +419,7 @@ legend{font-size:13px;color:var(--green);padding:0 6px}
 {
 const WA='14074884444';
 // Enlace de pago de Stripe (Payment Link). Pega aquí el tuyo para activar el cobro con tarjeta:
-const CARD_LINK='';
+let CARD_LINK='';
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const G='#C5A46D',D='#174C3C';
 const art={
@@ -429,7 +429,7 @@ const art={
  aretes:`<svg viewBox="0 0 100 100"><path d="M32 30 a14 20 0 1 0 1 0" fill="none" stroke="${G}" stroke-width="4"/><path d="M68 30 a14 20 0 1 0 1 0" fill="none" stroke="${G}" stroke-width="4"/></svg>`,
  pulsera:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="34" ry="20" fill="none" stroke="${G}" stroke-width="5"/><ellipse cx="50" cy="52" rx="34" ry="20" fill="none" stroke="${D}" stroke-width=".8" stroke-dasharray="2 5"/></svg>`
 };
-const items=[
+let items=[
  {n:'Cadena Versace con Dije Rico McPato',sh:'Versace + Rico McPato',c:'Cadenas',cd:1,img:'p-versace.jpg',p:4340,specs:[['Material','Oro 18k'],['Cadena','Tejido Versace · 17.50 g · 60 cm'],['Dije','Rico McPato · 13.50 g · 5 cm']],meta:'Oro 18k · 60 cm',real:1},
  {n:'Cadena Tres en Una · 55 cm',sh:'Tres en Una',c:'Cadenas',img:'p-tresenuna.jpg',p:1900,specs:[['Material','Oro 18k'],['Tejido','Tres en una'],['Peso','13.60 g'],['Largo','55 cm']],meta:'Oro 18k · 13.60 g · 55 cm',real:1},
  {n:'Cadena China con Dije Cruz de Clavo',sh:'China + Cruz de Clavo',c:'Cadenas',cd:1,img:'p-china.jpg',p:2500,specs:[['Material','Oro 18k'],['Cadena','Tejido chino · 13.70 g · 70 cm'],['Dije','Cruz de clavo · 4.15 g · 5 cm']],meta:'Oro 18k · 70 cm',real:1},
@@ -455,18 +455,22 @@ const items=[
  {n:'Set Corazón e Infinito',sh:'Set Corazón e Infinito',c:'Sets',img:'p-setcorazon.jpg',p:400,specs:[['Incluye','Collar y pulsera'],['Peso','2.45 g']],meta:'Collar y pulsera · 2.45 g',real:1}
 ];
 const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-const pic=it=>it.img?`<img src="${it.img}" alt="${it.n}" loading="lazy">`:art[it.a];
+const h=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pic=it=>it.img?`<img src="${h(it.img)}" alt="${h(it.n)}" loading="lazy">`:art[it.a];
+items.forEach(it=>{if(!it.id)it.id=String(it.img||'').replace(/^p-|\.jpg$/g,'')});
+const byId=id=>items.find(x=>x.id===id);
 const $=id=>document.getElementById(id);
 const cats=['Todas','Cadenas','Dijes','Aretes','Pulseras','Anillos','Sets','Relojes'];let sort='dest';
 let cur='Todas',cart={},open=null;
-try{cart=JSON.parse(localStorage.getItem('aufredCart2'))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem('aufredCart2',JSON.stringify(cart))}catch(e){}};
+try{cart=JSON.parse(localStorage.getItem('aufredCart3'))||{}}catch(e){}
+if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
+const save=()=>{try{localStorage.setItem('aufredCart3',JSON.stringify(cart))}catch(e){}};
 function drawTabs(){$('tabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('')}
 function drawGrid(){let l=items.map((it,i)=>({it,i})).filter(o=>cur==='Todas'||o.it.c===cur);if(sort==='asc')l.sort((a,b)=>a.it.p-b.it.p);if(sort==='desc')l.sort((a,b)=>b.it.p-a.it.p);
  $('nItems').textContent=l.length+(l.length===1?' pieza':' piezas');
  if(!l.length){$('grid').innerHTML=`<div class="empty-cat"><h3>${cur}</h3><p>Muy pronto tendremos ${cur.toLowerCase()} disponibles aquí. Escríbenos por WhatsApp para preguntar por piezas disponibles.</p><a class="btn" href="${wa('Hola AUFRED, quisiera ver '+cur.toLowerCase()+' disponibles.')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`;return}
  $('grid').innerHTML=l.map(cardH).join('')}
-function cardH({it,i}){return `<article class="card"><button class="pic" data-v="${i}" aria-label="Ver ${it.n}">${pic(it)}</button><div class="txt"><small>${it.cd?'Cadena con dije':it.c==='Sets'?'Set':it.c==='Cadenas'?'Cadena':it.c.replace(/s$/,'')}</small><h3>${it.n}</h3><div class="meta">${it.meta}</div><div class="price">${usd(it.p)}</div><button class="btn" data-add="${i}">Añadir al carrito</button></div></article>`}
+function cardH({it,i}){return `<article class="card"><button class="pic" data-v="${i}" aria-label="Ver ${h(it.n)}">${pic(it)}</button><div class="txt"><small>${it.cd?'Cadena con dije':it.c==='Sets'?'Set':it.c==='Cadenas'?'Cadena':it.c.replace(/s$/,'')}</small><h3>${h(it.n)}</h3><div class="meta">${h(it.meta)}</div><div class="price">${usd(it.p)}</div><button class="btn" data-add="${i}">Añadir al carrito</button></div></article>`}
 let scat='Cadenas';
 function drawChips(){$('schips').innerHTML=cats.slice(1).map(c=>`<button role="tab" data-sc="${c}" aria-pressed="${c===scat}">${c}</button>`).join('')}
 $('schips').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;scat=b.dataset.sc;drawChips();drawStock()});
@@ -477,23 +481,24 @@ const icons={
  Pulseras:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><ellipse cx="50" cy="52" rx="34" ry="20"/><ellipse cx="50" cy="52" rx="34" ry="20" stroke-dasharray="3 6" transform="translate(0 6)" opacity=".6"/><circle cx="50" cy="72" r="4" fill="${G}"/></svg>`,
  Sets:`<svg viewBox="0 0 100 100" fill="none" stroke="${G}" stroke-width="2.6"><path d="M18 12 Q42 56 66 12"/><circle cx="42" cy="38" r="4" fill="${G}"/><ellipse cx="66" cy="76" rx="20" ry="11"/><circle cx="66" cy="87" r="3" fill="${G}"/></svg>`};
 const covers={Cadenas:'portada-cadenas.jpg',Dijes:'portada-dijes.jpg',Aretes:'portada-aretes.jpg',Pulseras:'portada-pulseras.jpg',Anillos:'portada-anillos.jpg',Sets:'portada-sets.jpg',Relojes:'portada-relojes.jpg'},coverPos={Cadenas:'50% 20%',Dijes:'40% 50%',Aretes:'35% 50%',Pulseras:'50% 50%',Anillos:'45% 50%',Sets:'45% 50%',Relojes:'38% 50%'};
-function drawTiles(){$('ctiles').innerHTML=cats.slice(1).map(c=>{const live=c==='Cadenas',n=items.filter(i=>i.c===c).length;return `<button class="ctile" data-cat="${c}" aria-label="Ver ${c}">${covers[c]?`<img src="${covers[c]}" alt="${c} AUFRED Jewelry" loading="lazy" style="object-fit:cover;object-position:${coverPos[c]}">`:`<span class="ph">${icons[c]}</span>`}<span class="ct"><span><b>${c}</b><small>${live?n+' piezas':'Próximamente'}</small></span><i>→</i></span></button>`}).join('')}
+function drawTiles(){$('ctiles').innerHTML=cats.slice(1).map(c=>{const n=items.filter(i=>i.c===c).length,live=n>0;return `<button class="ctile" data-cat="${c}" aria-label="Ver ${c}">${covers[c]?`<img src="${covers[c]}" alt="${c} AUFRED Jewelry" loading="lazy" style="object-fit:cover;object-position:${coverPos[c]}">`:`<span class="ph">${icons[c]}</span>`}<span class="ct"><span><b>${c}</b><small>${live?n+' piezas':'Próximamente'}</small></span><i>→</i></span></button>`}).join('')}
 function showList(on){$('listView').hidden=!on;$('catView').hidden=on;$('vsub').textContent=on?cur:'Elige una colección'}
 function setCat(c){cur=c;drawTabs();drawGrid();showList(true);requestAnimationFrame(()=>document.getElementById('tienda').scrollIntoView({behavior:'smooth'}))}
 $('backBtn').onclick=()=>{showList(false);document.getElementById('tienda').scrollIntoView({behavior:'smooth'})};
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)setCat(a.dataset.cat)});
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
-const total=()=>Object.keys(cart).reduce((t,i)=>t+items[i].p*cart[i],0);
+const total=()=>Object.keys(cart).reduce((t,id)=>{const it=byId(id);return it?t+it.p*cart[id]:t},0);
 function drawCart(){
+ Object.keys(cart).forEach(id=>{if(!byId(id)||!(cart[id]>0))delete cart[id]});
  const ids=Object.keys(cart);let cnt=0;
- $('cList').innerHTML=ids.length?ids.map(i=>{const it=items[i],q=cart[i];cnt+=q;return `<li><div class="th">${pic(it)}</div><div><b style="font-weight:500">${it.n}</b><br><span>${usd(it.p)}</span></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button>${q}<button data-q="${i}" data-d="1" aria-label="Añadir uno">+</button></div></li>`}).join(''):'<li class="empty">Tu carrito está vacío.</li>';
+ $('cList').innerHTML=ids.length?ids.map(i=>{const it=byId(i),q=cart[i];cnt+=q;return `<li><div class="th">${pic(it)}</div><div><b style="font-weight:500">${h(it.n)}</b><br><span>${usd(it.p)}</span></div><div class="qty"><button data-q="${h(i)}" data-d="-1" aria-label="Quitar uno">−</button>${q}<button data-q="${h(i)}" data-d="1" aria-label="Añadir uno">+</button></div></li>`}).join(''):'<li class="empty">Tu carrito está vacío.</li>';
  $('cTotal').textContent=$('cTotal2').textContent=usd(total());$('count').textContent=cnt||'';
  $('cNext').disabled=!ids.length;$('cNext').style.opacity=ids.length?1:.4;
 }
 const step=n=>{for(const k of[1,2,3])$('step'+k).hidden=k!==n;$('cTitle').textContent=['','Tu carrito','Envío y pago','Tu pedido'][n]};
 const showCart=()=>{step(1);$('cart').showModal()};
-const add=i=>{cart[i]=(cart[i]||0)+1;save();drawCart()};
+const add=i=>{const it=items[i];if(!it)return;cart[it.id]=(cart[it.id]||0)+1;save();drawCart()};
 const st=$('stage'),vi=$('vImg');let zs=1,zx=0,zy=0;
 function zap(){const w=st.clientWidth,h=st.clientHeight;zx=Math.min(0,Math.max(w-w*zs,zx));zy=Math.min(0,Math.max(h-h*zs,zy));vi.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`;st.style.cursor=zs>1?'grab':'zoom-in';$('zReset').textContent=Math.round(zs*100)+'%'}
 function zoomAt(n,px,py){n=Math.max(1,Math.min(6,n));zx=px-(px-zx)*n/zs;zy=py-(py-zy)*n/zs;zs=n;zap()}
@@ -510,7 +515,7 @@ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 function view(i){open=i;const it=items[i];zs=1;zx=zy=0;
  if(it.img){vi.src=it.img.replace('p-','z-');vi.alt=it.n;vi.hidden=false;$('vArt').innerHTML='';$('zbar').hidden=false;$('vHint').hidden=false}else{vi.removeAttribute('src');vi.hidden=true;$('vArt').innerHTML=art[it.a];$('zbar').hidden=true;$('vHint').hidden=true}
- requestAnimationFrame(zap);$('vName').textContent=it.n;$('vPrice').textContent=usd(it.p);$('vSpecs').innerHTML=it.specs.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('');$('view').showModal();requestAnimationFrame(zap)}
+ requestAnimationFrame(zap);$('vName').textContent=it.n;$('vPrice').textContent=usd(it.p);$('vSpecs').innerHTML=(it.specs||[]).map(s=>`<dt>${h(s[0])}</dt><dd>${h(s[1])}</dd>`).join('');$('view').showModal();requestAnimationFrame(zap)}
 addEventListener('resize',()=>{if($('view').open)zap()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCat(b.dataset.c)});
 document.addEventListener('click',e=>{
@@ -519,10 +524,10 @@ document.addEventListener('click',e=>{
 $('vAdd').onclick=()=>{add(open);$('view').close();showCart()};
 $('vClose').onclick=()=>$('view').close();
 $('cartBtn').onclick=showCart;$('cClose').onclick=()=>$('cart').close();
-$('cList').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=b.dataset.q;cart[i]+=+b.dataset.d;if(cart[i]<=0)delete cart[i];save();drawCart()});
+$('cList').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=b.dataset.q;if(!(i in cart))return;cart[i]+=+b.dataset.d;if(cart[i]<=0)delete cart[i];save();drawCart()});
 for(const d of['view','cart'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 $('cNext').onclick=()=>step(2);$('cBack').onclick=()=>step(1);
-const summary=()=>Object.keys(cart).map(i=>`• ${cart[i]} x ${items[i].n} (${usd(items[i].p)})`).join('\n');
+const summary=()=>Object.keys(cart).filter(byId).map(i=>`• ${cart[i]} x ${byId(i).n} (${usd(byId(i).p)})`).join('\n');
 $('step2').addEventListener('submit',e=>{e.preventDefault();
  const f=['fName','fEmail','fPhone','fAddr','fCity'].map(id=>$(id));
  if(f.some(x=>!x.value.trim())||!$('fEmail').checkValidity()){$('fErr').hidden=false;return}
@@ -568,7 +573,22 @@ document.querySelectorAll('.grid.rail').forEach(sc=>{const w=sc.parentElement,ba
  addEventListener('pointerup',()=>{if(!down)return;down=0;if(!moved){sc.classList.remove('drag');return}let vel=v*16;const glide=()=>{sc.scrollLeft-=vel;vel*=.94;if(Math.abs(vel)>.4)raf=requestAnimationFrame(glide);else sc.classList.remove('drag')};raf=requestAnimationFrame(glide)});
  sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
  sc.addEventListener('dragstart',e=>e.preventDefault());setTimeout(upd,300)});
-drawTabs();drawGrid();drawTiles();drawChips();drawStock();$('sort2').addEventListener('change',drawStock);drawCart();
+$('sort2').addEventListener('change',drawStock);
+// Catálogo: se lee de products.json (lo edita el panel /admin). Si falla, usa la lista de arriba.
+const CATS=cats.slice(1),IMGRE=/^[\w.-]+\.(jpe?g|png|webp)$/i;
+function norm(x){if(!x||typeof x!=='object'||x.status==='draft')return null;const p=Number(x.p);
+ if(typeof x.id!=='string'||!x.id||typeof x.n!=='string'||!x.n.trim()||!CATS.includes(x.c)||!(p>=0))return null;
+ return{id:x.id,n:x.n,c:x.c,cd:x.cd?1:0,p,img:IMGRE.test(x.img||'')?x.img:'',a:'cadena',meta:typeof x.meta==='string'?x.meta:'',
+  specs:Array.isArray(x.specs)?x.specs.filter(s=>Array.isArray(s)&&s.length===2).map(s=>[String(s[0]),String(s[1])]):[],en:typeof x.en==='string'?x.en:''}}
+function boot(){drawTabs();drawGrid();drawTiles();drawChips();drawStock();drawCart()}
+let booted=0;const go1=()=>{if(!booted){booted=1;boot()}};
+const tmo=setTimeout(go1,5000);
+fetch('/products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+ if(booted||!d||!Array.isArray(d.items))return;
+ const l=d.items.map(norm).filter(Boolean);items=l;
+ if(d.site&&typeof d.site.cardLink==='string'&&/^https:\/\/[^\s"'<>]+$/.test(d.site.cardLink))CARD_LINK=d.site.cardLink;
+ const T=window.AUFRED_D;if(T)l.forEach(it=>{if(it.en)T[it.n]=it.en});
+}).catch(()=>{}).finally(()=>{clearTimeout(tmo);go1()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -603,6 +623,7 @@ const D={
 "Material":"Material","Tejido":"Style","Peso":"Weight","Largo":"Length","Marca":"Brand","Incluye":"Includes",
 "Abrir menú":"Open menu","Abrir carrito":"Open cart","Italia":"Italy","Ordenar":"Sort","Tipo de pieza":"Piece type","Oficina de AUFRED Jewelry en Orlando, Florida":"AUFRED Jewelry office in Orlando, Florida","Instagram de AUFRED":"AUFRED on Instagram","WhatsApp de AUFRED":"AUFRED on WhatsApp","TikTok de AUFRED":"AUFRED on TikTok","Métodos de pago aceptados":"Accepted payment methods","Alejar":"Zoom out","Ver completa":"Fit to screen","Acercar":"Zoom in","Cerrar":"Close","Quitar uno":"Remove one","Añadir uno":"Add one","Ver pieza destacada":"View featured piece","Cambiar idioma":"Change language"
 };
+window.AUFRED_D=D;
 const NW=[["Tejido Versace","Versace weave"],["Tejido chino","Chinese weave"],["Tejido Chino","Chinese"],["Tejido Gucci","Gucci"],["Tres en Una","Three-in-One"],["Tres en una","Three-in-one"],["Cruz de Clavo","Nail Cross"],["Cruz de clavo","Nail cross"],["Cuerno Italiano","Italian Horn"],["Cuerno italiano","Italian horn"],["Corazón e Infinito","Heart & Infinity"],["Rico McPato","Scrooge McDuck"],["Collar y pulsera","Necklace & bracelet"],["Oro 18k","18k Gold"],["Corazón","Heart"],["Corona","Crown"],["Virgen","Virgin Mary"],["Tréboles","Clover"],["Perlas","Pearl"],["Cuerno","Horn"],["Ondulada","Wave"],["Militar","Military"],["Hilo","Thread"],["Cubana","Cuban"],["Marinera","Mariner"],["China","Chinese"],["Ojo","Eye"],[" con "," with "]];
 const nw=t=>{for(const [a,b] of NW)t=t.split(a).join(b);return t};
 const LC={cadenas:"chains",dijes:"pendants",aretes:"earrings",pulseras:"bracelets",anillos:"rings",sets:"sets",relojes:"watches"};

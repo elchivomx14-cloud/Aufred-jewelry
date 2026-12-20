@@ -1,0 +1,569 @@
+{
+ "version": 1,
+ "site": {
+  "cardLink": ""
+ },
+ "items": [
+  {
+   "id": "versace",
+   "n": "Cadena Versace con Dije Rico McPato",
+   "c": "Cadenas",
+   "p": 4340,
+   "img": "p-versace.jpg",
+   "meta": "Oro 18k · 60 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "Tejido Versace · 17.50 g · 60 cm"
+    ],
+    [
+     "Dije",
+     "Rico McPato · 13.50 g · 5 cm"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "tresenuna",
+   "n": "Cadena Tres en Una · 55 cm",
+   "c": "Cadenas",
+   "p": 1900,
+   "img": "p-tresenuna.jpg",
+   "meta": "Oro 18k · 13.60 g · 55 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Tres en una"
+    ],
+    [
+     "Peso",
+     "13.60 g"
+    ],
+    [
+     "Largo",
+     "55 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "china",
+   "n": "Cadena China con Dije Cruz de Clavo",
+   "c": "Cadenas",
+   "p": 2500,
+   "img": "p-china.jpg",
+   "meta": "Oro 18k · 70 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "Tejido chino · 13.70 g · 70 cm"
+    ],
+    [
+     "Dije",
+     "Cruz de clavo · 4.15 g · 5 cm"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "cubana",
+   "n": "Cadena Cubana",
+   "c": "Cadenas",
+   "p": 1520,
+   "img": "p-cubana.jpg",
+   "meta": "Oro 18k · 10.85 g · 70 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Cubana"
+    ],
+    [
+     "Peso",
+     "10.85 g"
+    ],
+    [
+     "Largo",
+     "70 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "marinera",
+   "n": "Cadena Marinera Taninni",
+   "c": "Cadenas",
+   "p": 1670,
+   "img": "p-marinera.jpg",
+   "meta": "Oro 18k · 11.90 g · 60 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Marinera"
+    ],
+    [
+     "Marca",
+     "Taninni"
+    ],
+    [
+     "Peso",
+     "11.90 g"
+    ],
+    [
+     "Largo",
+     "60 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "gucci",
+   "n": "Cadena Tejido Gucci",
+   "c": "Cadenas",
+   "p": 1330,
+   "img": "p-gucci.jpg",
+   "meta": "Oro 18k · 9.50 g · 60 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Gucci"
+    ],
+    [
+     "Peso",
+     "9.50 g"
+    ],
+    [
+     "Largo",
+     "60 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "sanfrancisco",
+   "n": "Cadena San Francisco · 8 g",
+   "c": "Cadenas",
+   "p": 1120,
+   "img": "p-sanfrancisco.jpg",
+   "meta": "8 g · 50 cm",
+   "specs": [
+    [
+     "Tejido",
+     "San Francisco"
+    ],
+    [
+     "Peso",
+     "8 g"
+    ],
+    [
+     "Largo",
+     "50 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "sanfrancisco2",
+   "n": "Cadena San Francisco · 10.50 g",
+   "c": "Cadenas",
+   "p": 1470,
+   "img": "p-sanfrancisco2.jpg",
+   "meta": "Oro 18k · 10.50 g · 50 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "San Francisco"
+    ],
+    [
+     "Peso",
+     "10.50 g"
+    ],
+    [
+     "Largo",
+     "50 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "hilo",
+   "n": "Cadena Hilo",
+   "c": "Cadenas",
+   "p": 440,
+   "img": "p-hilo.jpg",
+   "meta": "Oro 18k · 3.15 g · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Hilo"
+    ],
+    [
+     "Peso",
+     "3.15 g"
+    ],
+    [
+     "Largo",
+     "45 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "sanfrancisco3",
+   "n": "Cadena San Francisco 50 cm con Dije Corona",
+   "c": "Cadenas",
+   "p": 1820,
+   "img": "p-sanfrancisco3.jpg",
+   "meta": "Oro 18k · 50 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "San Francisco · 10.50 g · 50 cm"
+    ],
+    [
+     "Dije",
+     "Corona · 2.10 g · 2.5 cm (1\")"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "ondulada",
+   "n": "Cadena Ondulada con Dije Ojo",
+   "c": "Cadenas",
+   "p": 1392,
+   "img": "p-ondulada.jpg",
+   "meta": "Oro 18k · 50 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "Ondulada · 8.52 g · 50 cm"
+    ],
+    [
+     "Dije",
+     "Ojo · 1 g · 2 cm"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "sanfrancisco4",
+   "n": "Cadena San Francisco 45 cm con Dije Corona",
+   "c": "Cadenas",
+   "p": 1160,
+   "img": "p-sanfrancisco4.jpg",
+   "meta": "Oro 18k · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "San Francisco · 5.84 g · 45 cm"
+    ],
+    [
+     "Dije",
+     "Corona · 2.10 g · 2.5 cm (1\")"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "sanfrancisco5",
+   "n": "Cadena San Francisco 50 cm con Dije Corazón",
+   "c": "Cadenas",
+   "p": 1670,
+   "img": "p-sanfrancisco5.jpg",
+   "meta": "Oro 18k · 50 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "San Francisco · 10.50 g · 50 cm"
+    ],
+    [
+     "Dije",
+     "Corazón · 1.15 g"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "sanfrancisco6",
+   "n": "Cadena San Francisco 45 cm con Dije Virgen",
+   "c": "Cadenas",
+   "p": 1180,
+   "img": "p-sanfrancisco6.jpg",
+   "meta": "Oro 18k · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "San Francisco · 6.40 g · 45 cm"
+    ],
+    [
+     "Dije",
+     "Virgen · 1.85 g · 2 cm (1\")"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "militar",
+   "n": "Cadena Militar con Dije Cuerno Italiano",
+   "c": "Cadenas",
+   "p": 1020,
+   "img": "p-militar.jpg",
+   "meta": "Oro 18k · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Cadena",
+     "Militar · 5.5 g · 45 cm"
+    ],
+    [
+     "Dije",
+     "Cuerno italiano"
+    ]
+   ],
+   "status": "pub",
+   "cd": 1
+  },
+  {
+   "id": "tresenuna2",
+   "n": "Cadena Tres en Una · 45 cm",
+   "c": "Cadenas",
+   "p": 720,
+   "img": "p-tresenuna2.jpg",
+   "meta": "Oro 18k · 5.13 g · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "Tres en una"
+    ],
+    [
+     "Peso",
+     "5.13 g"
+    ],
+    [
+     "Largo",
+     "45 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "trebol",
+   "n": "Cadena Tréboles con Ojo",
+   "c": "Cadenas",
+   "p": 1230,
+   "img": "p-trebol.jpg",
+   "meta": "Oro 18k · 8.80 g · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Peso",
+     "8.80 g"
+    ],
+    [
+     "Largo",
+     "45 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "china2",
+   "n": "Cadena Tejido Chino · 45 cm",
+   "c": "Cadenas",
+   "p": 1200,
+   "img": "p-china2.jpg",
+   "meta": "Oro 18k · 8.30 g · 45 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "China"
+    ],
+    [
+     "Peso",
+     "8.30 g"
+    ],
+    [
+     "Largo",
+     "45 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "china3",
+   "n": "Cadena Tejido Chino · 50 cm",
+   "c": "Cadenas",
+   "p": 4400,
+   "img": "p-china3.jpg",
+   "meta": "Oro 18k · 31.50 g · 50 cm",
+   "specs": [
+    [
+     "Material",
+     "Oro 18k"
+    ],
+    [
+     "Tejido",
+     "China"
+    ],
+    [
+     "Peso",
+     "31.50 g"
+    ],
+    [
+     "Largo",
+     "50 cm"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "setperlas",
+   "n": "Set Perlas",
+   "c": "Sets",
+   "p": 580,
+   "img": "p-setperlas.jpg",
+   "meta": "Collar y pulsera · 3.60 g",
+   "specs": [
+    [
+     "Incluye",
+     "Collar y pulsera"
+    ],
+    [
+     "Peso",
+     "3.60 g"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "settreboles",
+   "n": "Set Tréboles",
+   "c": "Sets",
+   "p": 620,
+   "img": "p-settreboles.jpg",
+   "meta": "Collar y pulsera · 3.92 g",
+   "specs": [
+    [
+     "Incluye",
+     "Collar y pulsera"
+    ],
+    [
+     "Peso",
+     "3.92 g"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "setcuerno",
+   "n": "Set Cuerno",
+   "c": "Sets",
+   "p": 600,
+   "img": "p-setcuerno.jpg",
+   "meta": "Collar y pulsera · 3.73 g",
+   "specs": [
+    [
+     "Incluye",
+     "Collar y pulsera"
+    ],
+    [
+     "Peso",
+     "3.73 g"
+    ]
+   ],
+   "status": "pub"
+  },
+  {
+   "id": "setcorazon",
+   "n": "Set Corazón e Infinito",
+   "c": "Sets",
+   "p": 400,
+   "img": "p-setcorazon.jpg",
+   "meta": "Collar y pulsera · 2.45 g",
+   "specs": [
+    [
+     "Incluye",
+     "Collar y pulsera"
+    ],
+    [
+     "Peso",
+     "2.45 g"
+    ]
+   ],
+   "status": "pub"
+  }
+ ]
+}
